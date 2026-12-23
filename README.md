@@ -1,5 +1,7 @@
 # livis-bridge-openmausbot
 
+[MIT + NO CLAUDE（MITNC-1.0）](LICENSE)
+
 把理想 Livis 眼镜转给「我的 Agent」的文字指令交给 OpenMausBot，再把文字回复送回眼镜。桥接服务运行在装有 OpenMausBot 的 Linux 主机上，使用出站 WebSocket 连接。日常使用无需个人电脑常开，也无需部署 OpenClaw 或 Hermes。
 
 这是社区项目，与理想汽车和 OpenMausBot 官方无隶属关系。请在获得授权的账号、客户端和设备上使用。兼容性取决于理想中继和 OpenMausBot 的接口版本。
@@ -119,4 +121,6 @@ LIVIS_USE_JEV=1 bash install.sh
 
 ## 来源与许可
 
-本项目基于 [livis-bridge-grok](https://github.com/zhengyuhe123/livis-bridge-grok) 改造，保留原始 [MIT 许可](LICENSE)。`src/config.mjs` 中的客户端标识来自上游公开配置。随附的 [ws](https://github.com/websockets/ws) 使用其[原始许可证](vendor/ws/LICENSE)。
+本项目的原创代码、文档及新增修改采用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE)。此许可允许查看源码，并对 Anthropic 及许可第 2 条定义的其他排除方设有限制。具体适用范围见[许可全文](LICENSE)。
+
+本项目基于 [livis-bridge-grok](https://github.com/zhengyuhe123/livis-bridge-grok) 改造。`src/config.mjs` 中的客户端标识来自上游公开配置。上游原有材料及随附的 [ws](https://github.com/websockets/ws) 分别保留各自的 MIT 许可，详见[第三方声明](THIRD_PARTY_NOTICES.md)和 [ws 许可](vendor/ws/LICENSE)。

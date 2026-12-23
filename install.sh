@@ -32,7 +32,7 @@ cli=$(type -P openmausbot)
 safe_path "$HOME" && safe_path "$node" && safe_path "$cli" || fail '请检查 HOME、node 和 openmausbot 的绝对路径。'
 [[ -d $HOME/.livis-maus && -O $HOME/.livis-maus && ! -L $HOME/.livis-maus ]] ||
   fail '找不到安全的 ~/.livis-maus 目录。请先按 README 完成登录和配对。'
-[[ -f service.mjs && -d src && -d vendor/ws && -f LICENSE && -f uninstall.sh ]] ||
+[[ -f service.mjs && -d src && -f vendor/ws/LICENSE && -f LICENSE && -f THIRD_PARTY_NOTICES.md && -f uninstall.sh ]] ||
   fail '部署包不完整，请核对项目文件。'
 [[ -f config/cli.json && ! -L config/cli.json && ! -L config ]] ||
   fail '请先按 README 创建本地 config/cli.json 文件。'
@@ -106,7 +106,7 @@ trap 'exit 143' TERM HUP
 
 stage=$(mktemp -d "$base/releases/.build.XXXXXXXX")
 mkdir "$stage/config" "$stage/src" "$stage/vendor"
-cp -- "$src/service.mjs" "$src/LICENSE" "$src/uninstall.sh" "$stage/"
+cp -- "$src/service.mjs" "$src/LICENSE" "$src/THIRD_PARTY_NOTICES.md" "$src/uninstall.sh" "$stage/"
 cp -- "$src"/src/{auth,bridge,config,conversations,engine,jev,maus,state}.mjs "$stage/src/"
 cp -R -- "$src/vendor/ws" "$stage/vendor/"
 cp -- "$src/config/cli.json" "$stage/config/"

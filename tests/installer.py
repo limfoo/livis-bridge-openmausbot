@@ -80,7 +80,7 @@ def test_installer():
         home = Path(folder)
         project = home / "project"
         (project / "config").mkdir(parents=True)
-        for item in ("install.sh", "uninstall.sh", "LICENSE", "service.mjs"):
+        for item in ("install.sh", "uninstall.sh", "LICENSE", "THIRD_PARTY_NOTICES.md", "service.mjs"):
             shutil.copy2(ROOT / item, project / item)
         for item in ("src", "vendor/ws"):
             shutil.copytree(ROOT / item, project / item)
@@ -129,6 +129,11 @@ def test_installer():
         out = run()
         assert "READY" in out and "linger=yes" in out and unit.exists()
         actual = unit.read_text()
+        release = Path(next(line.split("=", 1)[1] for line in actual.splitlines()
+                            if line.startswith("WorkingDirectory=")))
+        for notice in ("LICENSE", "THIRD_PARTY_NOTICES.md", "vendor/ws/LICENSE"):
+            assert (release / notice).read_bytes() == (ROOT / notice).read_bytes(), notice
+        print("PASS project license and third-party notices included in installed release")
         assert "mock-" not in actual and "LIVIS_USE_JEV=0" in actual
         check = sp.run(["systemd-analyze", "verify", str(unit)], capture_output=True, text=True, timeout=10)
         assert check.returncode == 0, check.stderr
