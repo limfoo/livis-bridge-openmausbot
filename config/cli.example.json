@@ -1,0 +1,23 @@
+{
+  "mode": "cli",
+  "command": "/usr/local/bin/openmausbot",
+  "acknowledgeBotPermissions": false,
+  "timeoutMs": 120000,
+  "defaultBotId": "REPLACE_PRIMARY_ID",
+  "routes": [
+    {
+      "botId": "REPLACE_PRIMARY_ID",
+      "names": [
+        "Echo",
+        "回声"
+      ]
+    },
+    {
+      "botId": "REPLACE_SECONDARY_ID",
+      "names": [
+        "Nova",
+        "诺瓦"
+      ]
+    }
+  ]
+}

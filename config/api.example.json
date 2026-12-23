@@ -1,0 +1,24 @@
+{
+  "mode": "api",
+  "timeoutMs": 120000,
+  "defaultBotId": "REPLACE_PRIMARY_ID",
+  "routes": [
+    {
+      "botId": "REPLACE_PRIMARY_ID",
+      "names": [
+        "Echo",
+        "回声"
+      ],
+      "keyFile": "~/.livis-maus/bot-1.key"
+    },
+    {
+      "botId": "REPLACE_SECONDARY_ID",
+      "names": [
+        "Nova",
+        "诺瓦"
+      ],
+      "keyFile": "~/.livis-maus/bot-2.key"
+    }
+  ],
+  "origin": "http://127.0.0.1:8799"
+}

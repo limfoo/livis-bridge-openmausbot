@@ -1,0 +1,18 @@
+{
+  "name": "livis-bridge-openmausbot",
+  "private": true,
+  "type": "module",
+  "version": "1.1.0",
+  "description": "Connect Livis voice requests to OpenMausBot with pairing and per-bot conversations.",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "preview": "node app.mjs preview",
+    "demo": "node app.mjs demo",
+    "start": "node app.mjs start",
+    "test:installer": "python3 tests/installer.py"
+  },
+  "license": "MIT"
+}
